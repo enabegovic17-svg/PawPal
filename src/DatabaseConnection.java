@@ -11,4 +11,24 @@ public class DatabaseConnection {
     static MongoDatabase database = client.getDatabase("PawPal");
 
     static MongoCollection<Document> dogs = database.getCollection("dogs");
+    static {
+        if (dogs.countDocuments() == 0) {
+
+            dogs.insertOne(new Dog("Rex", 3, "Mixed breed",
+                    "Brown", "Male", "Medium",
+                    true, true, "Available").toDocument());
+
+            dogs.insertOne(new Dog("Luna", 2, "Labrador",
+                    "Beige", "Female", "Large",
+                    true, true, "Available").toDocument());
+
+            dogs.insertOne(new Dog("Boris", 7, "Mixed breed",
+                    "Black", "Male", "Medium",
+                    true, true, "Available").toDocument());
+
+            dogs.insertOne(new Dog("Zara", 1, "Husky",
+                    "White", "Female", "Large",
+                    true, false, "Available").toDocument());
+        }
+    }
 }
