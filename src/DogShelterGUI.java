@@ -5,10 +5,20 @@ import org.bson.Document;
 import java.io.FileWriter;
 import java.io.IOException;
 import org.bson.types.ObjectId;
+import java.time.LocalDateTime;
 
 public class DogShelterGUI {
+    public static void logActivity(String activity) {
+        try {
+            FileWriter writer = new FileWriter("activity_log.txt", true);
+            writer.write(LocalDateTime.now() + " - " + activity + "\n");
+            writer.close();
+        } catch (IOException e) {
+            System.out.println("Error writing activity log.");
+        }
+    }
     public static void main(String[] args) {
-
+//glavni prozor
         JFrame frame = new JFrame("PawPal");
 
         frame.setSize(1000, 700);
@@ -18,6 +28,7 @@ public class DogShelterGUI {
         title.setFont(new Font("Arial", Font.BOLD, 26));
         title.setHorizontalAlignment(SwingConstants.CENTER);
 
+//panel sa poljima sa unos podataka
         frame.add(title, BorderLayout.NORTH);
         JPanel panel = new JPanel();
         panel.setLayout(new GridLayout(9, 2, 10, 10));
@@ -85,7 +96,7 @@ public class DogShelterGUI {
 
         String[] columns = {"Name", "Age", "Breed", "Color", "Gender",
                 "Size", "Vaccinated", "Microchipped", "Status", "ID"};
-
+// za prikaz pasa
         DefaultTableModel model = new DefaultTableModel(columns, 0);
         JTable table = new JTable(model);
         table.removeColumn(table.getColumnModel().getColumn(9));
@@ -127,6 +138,7 @@ public class DogShelterGUI {
             );
 
             DatabaseConnection.dogs.insertOne(dog.toDocument());
+            logActivity("Dog added: " + name.getText());
             refreshTable.run();
 
             JOptionPane.showMessageDialog(frame, "Dog added successfully!");
@@ -177,6 +189,8 @@ public class DogShelterGUI {
                         new Document("$set", dog.toDocument())
                 );
 
+                logActivity("Dog updated: " + name.getText());
+
                 refreshTable.run();
 
                 JOptionPane.showMessageDialog(frame, "Dog updated successfully!");
@@ -205,6 +219,8 @@ public class DogShelterGUI {
                 DatabaseConnection.dogs.deleteOne(
                         new Document("_id", id)
                 );
+
+                logActivity("Dog deleted: " + model.getValueAt(row, 0));
 
                 refreshTable.run();
 
@@ -237,6 +253,8 @@ public class DogShelterGUI {
                         new Document("$set", new Document("status", "Adopted"))
            );
 
+                logActivity("Dog adopted: " + model.getValueAt(row, 0));
+
                 refreshTable.run();
 
                 JOptionPane.showMessageDialog(frame, "Dog adopted successfully!");
@@ -246,7 +264,8 @@ public class DogShelterGUI {
             }
         });
         exportButton.addActionListener(e -> {
-
+//izvoz podataka u tekstualnu dadtoeku-pomocu filerwriter upise podatke
+            //countdocuments racuna statistiku prema statusu i velicini
             try {
                 FileWriter writer = new FileWriter("dogs.txt");
                 writer.write("Total dogs: " + DatabaseConnection.dogs.countDocuments() + "\n");

@@ -23,6 +23,7 @@ PawPal je aplikacija namijenjena vođenju evidencije pasa u skloništu. Aplikaci
 - Odabir statusa i veličine putem padajućih popisa
 - Automatsko osvježavanje tabele
 - Izvoz podataka i statistike u TXT datoteku
+- - Dnevnik aktivnosti – evidentiranje dodavanja, uređivanja, brisanja i udomljavanja pasa uz datum i vrijeme izvršavanja svake aktivnosti.
 
 ## Struktura projekta
 
@@ -31,6 +32,7 @@ PawPal je aplikacija namijenjena vođenju evidencije pasa u skloništu. Aplikaci
 - Main.java – omogućava korištenje aplikacije putem konzole.
 - DogShelterGUI.java – sadrži grafički interfejs i njegove funkcionalnosti.
 - pom.xml – sadrži Maven konfiguraciju i potrebne biblioteke.
+- - activity_log.txt – automatski generisana tekstualna datoteka u kojoj se čuva dnevnik aktivnosti korisnika.
 
 ## Pokretanje aplikacije
 

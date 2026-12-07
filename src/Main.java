@@ -149,7 +149,7 @@ public class Main {
                 System.out.println("Exiting the system. Goodbye!");
                 break;
             } else {
-                // Handle invalid choices
+
                 System.out.println("Invalid option. Please try again.\n");
             }
         }

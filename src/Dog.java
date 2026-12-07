@@ -36,6 +36,7 @@ class Dog {
         System.out.println("Microchipped: " + microchipped);
         System.out.println("Status: " + status); }
 
+    //todocument pretvara objekat u mongodb dokument kako bi ga spremili u bazu
     public Document toDocument() {
         return new Document("name", name)
                 .append("age", age)
